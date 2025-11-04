@@ -36,4 +36,9 @@ class bird:
             )
 
     def update(self):
-        pass
+        self.frame = (self.frame + 1) % 15
+        self.x += self.dir * 10
+        if self.x < 0 + image_width // 2:
+            self.dir = 1
+        elif self.x > 800 - image_width // 2:
+            self.dir = -1
