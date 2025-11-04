@@ -16,6 +16,9 @@ TIME_PER_ACTION = 0.3
 ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
 FRAMES_PER_ACTION = 14
 
+BIRD_DRAW_WIDTH = PIXEL_PER_METER * 2
+BIRD_DRAW_HEIGHT = PIXEL_PER_METER * 2
+
 class Bird:
     image = None
 
@@ -37,7 +40,7 @@ class Bird:
                 (2 - int(self.frame) // 5) * image_height,
                 image_width, image_height,
                 self.x, self.y,
-                image_width, image_height
+                BIRD_DRAW_WIDTH, BIRD_DRAW_HEIGHT
             )
         else:
             self.image.clip_composite_draw(
@@ -46,16 +49,16 @@ class Bird:
                 image_width, image_height,
                 0, 'h',
                 self.x, self.y,
-                image_width, image_height
+                BIRD_DRAW_WIDTH, BIRD_DRAW_HEIGHT
             )
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
         self.x += self.dir * BIRD_SPEED_PPS * game_framework.frame_time
 
-        if self.x < 0 + image_width // 2:
+        if self.x < 0 + BIRD_DRAW_WIDTH // 2:
             self.dir = 1
-            self.x = 0 + image_width // 2
-        elif self.x > 1600 - image_width // 2:
+            self.x = 0 + BIRD_DRAW_WIDTH // 2
+        elif self.x > 1600 - BIRD_DRAW_WIDTH // 2:
             self.dir = -1
-            self.x = 1600 - image_width // 2
+            self.x = 1600 - BIRD_DRAW_WIDTH // 2
