@@ -25,7 +25,7 @@ def handle_events():
 def init():
     global boy
     global running
-    global bird
+    global birds
 
     running = True
     grass = Grass()
@@ -34,8 +34,8 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
-    bird = Bird()
-    game_world.add_object(bird, 1)
+    birds = [Bird() for _ in range(10)]
+    game_world.add_objects(birds, 1)
 
 def update():
     game_world.update()
