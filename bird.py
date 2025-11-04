@@ -1,6 +1,9 @@
 from pico2d import load_image
 from random import randint
 
+image_width = 184
+image_height = 168
+
 class bird:
     image = None
 
@@ -16,7 +19,21 @@ class bird:
             self.dir = -1
 
     def draw(self):
-        pass
+        if self.dir == 1:
+            self.image.clip_draw(
+                self.frame % 5 * image_width,
+                (2 - self.frame // 5) * image_height,
+                image_width, image_height,
+                self.x, self.y
+            )
+        else:
+            self.image.clip_composite_draw(
+                self.frame % 5 * image_width,
+                (2 - self.frame // 5) * image_height,
+                image_width, image_height,
+                0, 'h',
+                self.x, self.y
+            )
 
     def update(self):
         pass
