@@ -4,12 +4,12 @@ from random import randint
 image_width = 184
 image_height = 168
 
-class bird:
+class Bird:
     image = None
 
     def __init__(self):
-        if bird.image == None:
-            bird.image = load_image('bird_animation.png')
+        if Bird.image == None:
+            Bird.image = load_image('bird_animation.png')
         self.x = randint(50, 750)
         self.y = randint(500, 550)
         self.frame = randint(0, 13)
@@ -24,7 +24,8 @@ class bird:
                 self.frame % 5 * image_width,
                 (2 - self.frame // 5) * image_height,
                 image_width, image_height,
-                self.x, self.y
+                self.x, self.y,
+                image_width, image_height
             )
         else:
             self.image.clip_composite_draw(
@@ -32,7 +33,8 @@ class bird:
                 (2 - self.frame // 5) * image_height,
                 image_width, image_height,
                 0, 'h',
-                self.x, self.y
+                self.x, self.y,
+                image_width, image_height
             )
 
     def update(self):
@@ -40,5 +42,7 @@ class bird:
         self.x += self.dir * 10
         if self.x < 0 + image_width // 2:
             self.dir = 1
-        elif self.x > 800 - image_width // 2:
+            self.x = 0 + image_width // 2
+        elif self.x > 1600 - image_width // 2:
             self.dir = -1
+            self.x = 1600 - image_width // 2
