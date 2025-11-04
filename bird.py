@@ -4,6 +4,16 @@ from random import randint
 image_width = 184
 image_height = 168
 
+PIXEL_PER_METER = (10.0 / 0.3)
+BIRD_SPEED_KMPH = 80.0
+RUN_SPEED_MPM = (BIRD_SPEED_KMPH * 1000.0 / 60.0)
+RUN_SPEED_MPS = (BIRD_SPEED_KMPH / 60.0)
+RUN_SPEED_PPS = (BIRD_SPEED_KMPH * PIXEL_PER_METER)
+
+TIME_PER_ACTION = 0.3
+ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
+FRAMES_PER_ACTION = 14
+
 class Bird:
     image = None
 
@@ -38,7 +48,7 @@ class Bird:
             )
 
     def update(self):
-        self.frame = (self.frame + 1) % 15
+        self.frame = (self.frame + 1) % 14
         self.x += self.dir * 10
         if self.x < 0 + image_width // 2:
             self.dir = 1
